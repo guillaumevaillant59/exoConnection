@@ -1,0 +1,14 @@
+@for (item of produits(); track $index) {
+    <p>{{item.name}}</p>
+    <p>{{item.description}}</p>
+    @if (item.stock) {
+        <p>Le produit est en stock</p>
+    }@else {
+        <p>Le produit n'est plus en stock</p>
+    }
+    @for (item2 of item.images; track $index) {
+        <img src="{{item2}}">
+    }
+}@empty {
+    <p>il n'y a pas de produits</p>
+}

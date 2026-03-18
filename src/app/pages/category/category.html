@@ -1,0 +1,12 @@
+@for (item of categories(); track $index) {
+    <p>{{item.name}}</p>
+    <p>{{item.description}}</p>
+    <img src="{{item.image}}">
+    @for (item2 of item.products; track $index) {
+        <p>{{item2.name}}</p>
+    }@empty {
+        <p>Il n'y a pas de produit pour cette categorie</p>
+    }
+}@empty {
+    <p>Il n'y a pas de catégorie</p>
+}
